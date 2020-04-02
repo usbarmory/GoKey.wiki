@@ -64,11 +64,11 @@ export SEX=<cardholder sex>
 
 5. Set your exported armored OpenPGP key path: `export PGP_SECRET_KEY=<secret key path>`
 
-6. Set the path of OpenSSH public key for client authentication: `export SSH_PUBLIC_KEY=<public key path>`
+6. Set the path of OpenSSH public key, to enable client authentication: `export SSH_PUBLIC_KEY=<public key path>`
 
-7. Set the path of OpenSSH private key for server authentication: `export SSH_PRIVATE_KEY=<public key path>`
+7. Set the path of OpenSSH server key, to enable server authentication: `export SSH_PRIVATE_KEY=<private key path>`
 
-8. Set the [Secure Boot keys](https://github.com/f-secure-foundry/usbarmory/wiki/Secure-boot-(Mk-II)) path: `export SSH_KEYS=<secure boot keys path>`
+8. Set the [Secure Boot keys](https://github.com/f-secure-foundry/usbarmory/wiki/Secure-boot-(Mk-II)) path: `export KEYS_PATH=<secure boot keys path>`
 
 9. Set Secure Non-Volatile Storage with forced SSH authentication: `export SNVS=ssh`
 
