@@ -176,4 +176,4 @@ ssb>  nistp521/66778899AABBCCDD  created: 2020-03-06  expires: never
 ssb#  nistp521/0807060504030201  created: 2020-03-06  expires: never
 ```
 
-The `>` after key type tags indicate that the key is stored on a smartcard, therefore such keyscan now be used with `gnupg` through GoKey.
+The `>` after key type tags indicate that the key is stored on a smartcard, therefore such keys can now be used with `gnupg` through GoKey.
