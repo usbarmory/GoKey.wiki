@@ -30,6 +30,8 @@ example preparation is the following:
 gpg --armor --export-options export-minimal,export-clean --export-secret-key ID
 ```
 
+*IMPORTANT*: Please note that only RSA, ECDSA, ECDH keys are supported. Any other key (such as ElGamal, Ed25519) will not work.
+
 OpenSSH keys
 ------------
 
@@ -37,14 +39,17 @@ To leverage on GoKey SSH management interface a public key is required for authe
 
 The interface can authenticate clients, for that a private key must be generated (passed via `SSH_PRIVATE_KEY` at compile time) via `ssh-keygen`.
 
-Compiling GoKey
-===============
+Compiling and installing GoKey
+===============================
 
-1. Download GoKey: `git clone https://https://github.com/f-secure-foundry/GoKey`
+All the following instructions are meant to be executed on the same USB armory Mk II unit where GoKey will be operating.
 
-2. [Download and install the TamaGo compiler](https://github.com/f-secure-foundry/tamago-go/releases/latest)
+Dependencies and configuration
+------------------------------
 
-3. Configure TamaGo environment variable: `export TAMAGO=/usr/local/tamago-go/bin/go`
+1. [Download and install the TamaGo compiler](https://github.com/f-secure-foundry/tamago-go/releases/latest)
+
+2. Configure TamaGo environment variable: `export TAMAGO=/usr/local/tamago-go/bin/go`
 
 3. Set boot device to eMMC: `export BOOTDEV=1`
 
@@ -66,3 +71,22 @@ export SEX=<cardholder sex>
 8. Set the [Secure Boot keys](https://github.com/f-secure-foundry/usbarmory/wiki/Secure-boot-(Mk-II)) path: `export SSH_KEYS=<secure boot keys path>`
 
 9. Set Secure Non-Volatile Storage with forced SSH authentication: `export SNVS=ssh`
+
+Compile GoKey firmware
+----------------------
+
+```
+git clone https://https://github.com/f-secure-foundry/GoKey
+cd GoKey && make raw_signed
+```
+
+Installing GoKey firmware
+-------------------------
+
+*WARNING*: the following operations will destroy any previous contents on the external microSD card.
+
+The microSD card can be flash as follows:
+
+```
+sudo dd if=gokey_imx6_signed.raw of=/dev/mmcblk0 bs=1M conv=fsync
+```
