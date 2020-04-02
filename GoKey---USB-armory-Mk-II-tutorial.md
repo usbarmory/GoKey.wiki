@@ -12,7 +12,7 @@ While not mandatory, these instructions cover installation of GoKey with Secure 
 
 To enable Secure Boot follow [these instructions first](https://github.com/f-secure-foundry/usbarmory/wiki/Secure-boot-(Mk-II)).
 
-It is recommended to keep the Debian installation on a microSD card and GoKey on the built-in eMMC, this way you can use from the microSD to update/re-install GoKey and remove it to just run GoKey from internal storage ([changing boot mode](https://github.com/f-secure-foundry/usbarmory/wiki/Boot-Modes-(Mk-II))).
+It is recommended to keep the Debian installation on a microSD card and GoKey on the built-in eMMC, this way you can use the microSD to update/re-install GoKey and remove it to just run GoKey from internal storage ([changing boot mode](https://github.com/f-secure-foundry/usbarmory/wiki/Boot-Modes-(Mk-II))).
 
 OpenPGP keys
 ------------
@@ -23,7 +23,7 @@ Some good references to start:
   * [Subkeys](https://wiki.debian.org/Subkeys)
   * [Creating newer ECC keys for GnuPG](https://www.gniibe.org/memo/software/gpg/keygen-25519.html)
 
-Finally always ensure that existing key are imported with minimal content, an
+Finally always ensure that existing keys are imported with minimal content, an
 example preparation is the following:
 
 ```
