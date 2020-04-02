@@ -83,12 +83,12 @@ cd GoKey && make raw_signed
 Installing GoKey firmware
 -------------------------
 
-*WARNING*: the following operations will destroy any previous contents on the external microSD card.
+*WARNING*: the following operations will destroy any previous contents on the internal eMMC card.
 
-The microSD card can be flashed as follows:
+The eMMC can be flashed as follows:
 
 ```
-sudo dd if=gokey_imx6_signed.raw of=/dev/mmcblk0 bs=1M conv=fsync
+sudo dd if=gokey_imx6_signed.raw of=/dev/mmcblk1 bs=1M conv=fsync
 ```
 
 You can now shut down your USB armory Mk II.
@@ -96,7 +96,7 @@ You can now shut down your USB armory Mk II.
 Starting
 ========
 
-1. Ensure that the [boot mode selector](https://github.com/f-secure-foundry/usbarmory/wiki/Boot-Modes-(Mk-II)) is set to microSD.
+1. Ensure that the [boot mode selector](https://github.com/f-secure-foundry/usbarmory/wiki/Boot-Modes-(Mk-II)) is set to eMMC.
 
 2. Plug the USB armory Mk II.
 
