@@ -138,7 +138,7 @@ Passphrase:
 VERIFY: 99 88 77 66 55 44 33 22 11 00 FF EE DD CC BB AA 99 88 77 66 unlocked
 ```
 
-If `gnupg` will later prompt a PIN for a key unlocked through SSH, just pass any dummy value (e.g. 11111111) as they key is already unlocked. This way plaintext transmission of the passhprase is prevented.
+If `gnupg` will later prompt a PIN for a key unlocked through SSH, just pass any 6 characters dummy value (e.g. 111111) as they key is already unlocked. This way plaintext transmission of the passhprase is prevented.
 
 6. Import the associated card public key on your host.
 
