@@ -90,3 +90,90 @@ The microSD card can be flash as follows:
 ```
 sudo dd if=gokey_imx6_signed.raw of=/dev/mmcblk0 bs=1M conv=fsync
 ```
+
+You can now shut down your USB armory Mk II.
+
+Starting
+========
+
+1. Ensure that the [boot mode selector](https://github.com/f-secure-foundry/usbarmory/wiki/Boot-Modes-(Mk-II)) is set to microSD.
+
+2. Plug the USB armory Mk II.
+
+3. SSH to 10.0.0.10, you should see this prompt:
+
+```
+  exit, quit			# close session
+  help				# this help
+  init				# initialize card
+  rand				# gather 32 bytes from TRNG via crypto/rand
+  reboot			# restart
+  status			# display card status
+  lock   (all|sig|dec)		# key lock
+  unlock (all|sig|dec)		# key unlock, prompts decryption passphrase
+```
+
+In case of issues establishing a network connection [this page provides some help](https://github.com/f-secure-foundry/usbarmory/wiki/Host-communication).
+
+4. Initialize the card:
+
+```
+> init
+imx6_dcp: waiting for key derivation
+OpenPGP card initialized
+Secure storage .........: true
+Secret key .............: 00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF 00 11 22 33
+Signature subkey .......: AA BB CC DD EE FF 00 11 22 33 44 55 66 77 88 99 AA BB CC DD
+               encrypted: true
+Decryption subkey ......: 99 88 77 66 55 44 33 22 11 00 FF EE DD CC BB AA 99 88 77 66
+               encrypted: true
+Authentication subkey ..: missing
+```
+
+5. You can unlock required keys through normal `gnupg` use, or do it over SSH as follows:
+
+```
+> unlock dec
+Passphrase: 
+VERIFY: 99 88 77 66 55 44 33 22 11 00 FF EE DD CC BB AA 99 88 77 66 unlocked
+```
+
+If `gnupg` will later prompt a PIN for a key unlocked through SSH, just pass any dummy value (e.g. 11111111) as they key is already unlocked. This way plaintext transmission of the passhprase is prevented.
+
+6. Import the associated card public key on your host.
+
+7. Check `gnupg` status:
+
+```
+ gpg --card-status
+Reader ...........: USB armory Mk II [Smart Card Control] (0.1) 00 00
+Application ID ...: D276000124010304F5ECD209331C0000
+Application type .: OpenPGP
+Version ..........: 3.4
+Manufacturer .....: F-Secure
+Serial number ....: AABBCCDD
+Name of cardholder: [not set]
+Language prefs ...: [not set]
+Salutation .......: 
+URL of public key : [not set]
+Login data .......: [not set]
+Signature PIN ....: forced
+Key attributes ...: rsa2048 rsa2048 rsa4096
+Max. PIN lengths .: 254 127 127
+PIN retry counter : 3 0 0
+Signature counter : 0
+Signature key ....: AABB CCDD EEFF 0011 2233  4455 6677 8899 AABB CCDD
+      created ....: 2020-03-06 09:46:18
+Encryption key....: 9988 7766 5544 3322 1100  FFEE DDCC BBAA 9988 7766
+      created ....: 2020-03-06 09:45:53
+Authentication key: [none]
+General key info..: sub  nistp521/66778899AABBCCDD 2020-03-06 Test NIST P-521
+sec#  nistp521/0102030405060708  created: 2020-03-06  expires: never
+ssb>  nistp521/DDCCBBAA99887766  created: 2020-03-06  expires: never
+                                 card-no: F5EC AABBCCDD
+ssb>  nistp521/66778899AABBCCDD  created: 2020-03-06  expires: never
+                                 card-no: F5EC AABBCCDD
+ssb#  nistp521/0807060504030201  created: 2020-03-06  expires: never
+```
+
+The `>` after key type tags indicate that the key is stored on a smartcard, therefore such keyscan now be used with `gnupg` through GoKey.
