@@ -85,7 +85,7 @@ Installing GoKey firmware
 
 *WARNING*: the following operations will destroy any previous contents on the external microSD card.
 
-The microSD card can be flash as follows:
+The microSD card can be flashed as follows:
 
 ```
 sudo dd if=gokey_imx6_signed.raw of=/dev/mmcblk0 bs=1M conv=fsync
