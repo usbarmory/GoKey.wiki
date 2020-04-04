@@ -76,7 +76,7 @@ Compile GoKey firmware
 ----------------------
 
 ```
-git clone https://https://github.com/f-secure-foundry/GoKey
+git clone https://github.com/f-secure-foundry/GoKey
 cd GoKey && make raw_signed
 ```
 
