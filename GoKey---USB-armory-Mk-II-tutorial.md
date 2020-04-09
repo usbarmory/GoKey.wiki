@@ -184,3 +184,5 @@ ssb#  nistp521/0807060504030201  created: 2020-03-06  expires: never
 ```
 
 The `>` after key type tags indicate that the key is stored on a smartcard, therefore such keys can now be used with `gnupg` through GoKey.
+
+![GoKey demo](https://github.com/f-secure-foundry/GoKey/wiki/media/gokey-usage.gif)
