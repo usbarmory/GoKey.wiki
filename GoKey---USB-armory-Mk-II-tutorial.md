@@ -93,7 +93,7 @@ Installing GoKey firmware
 The eMMC can be flashed as follows:
 
 ```
-sudo dd if=gokey_signed.imx.of=/dev/mmcblk1 bs=512 seek=2 conv=fsync
+sudo dd if=gokey_signed.imx of=/dev/mmcblk1 bs=512 seek=2 conv=fsync
 ```
 
 You can now shut down your USB armory Mk II.
