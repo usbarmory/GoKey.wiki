@@ -51,9 +51,7 @@ Dependencies and configuration
 
 2. Configure TamaGo environment variable: `export TAMAGO=/usr/local/tamago-go/bin/go`
 
-3. Set boot device to eMMC: `export BOOTDEV=1`
-
-4. If desired, set any of the following optional OpenPGP cardholder information:
+3. If desired, set any of the following optional OpenPGP cardholder information:
 
 ```
 export URL=<public key URL>
@@ -62,17 +60,17 @@ export LANGUAGE=<cardholder language>
 export SEX=<cardholder sex>
 ```
 
-5. Set your exported armored OpenPGP key path: `export PGP_SECRET_KEY=<secret key path>`
+4. Set your exported armored OpenPGP key path: `export PGP_SECRET_KEY=<secret key path>`
 
-6. Set the path of OpenSSH public key, to enable client authentication: `export SSH_PUBLIC_KEY=<public key path>`
+5. Set the path of OpenSSH public key, to enable client authentication: `export SSH_PUBLIC_KEY=<public key path>`
 
-7. Set the path of OpenSSH server key, to enable server authentication: `export SSH_PRIVATE_KEY=<private key path>`
+6. Set the path of OpenSSH server key, to enable server authentication: `export SSH_PRIVATE_KEY=<private key path>`
 
-8. Set the [Secure Boot keys](https://github.com/f-secure-foundry/usbarmory/wiki/Secure-boot-(Mk-II)) path: `export KEYS_PATH=<secure boot keys path>`
+7. Set the [Secure Boot keys](https://github.com/f-secure-foundry/usbarmory/wiki/Secure-boot-(Mk-II)) path: `export KEYS_PATH=<secure boot keys path>`
 
-9. Set Secure Non-Volatile Storage with forced SSH authentication: `export SNVS=ssh`
+8. Set Secure Non-Volatile Storage with forced SSH authentication: `export SNVS=ssh`
 
-10. Download and set the [USB armory repository](https://github.com/f-secure-foundry/usbarmory) environment variable for Secure Boot dependencies:
+9. Download and set the [USB armory repository](https://github.com/f-secure-foundry/usbarmory) environment variable for Secure Boot dependencies:
 
 ```
 git clone https://github.com/f-secure-foundry/usbarmory
@@ -84,7 +82,7 @@ Compile GoKey firmware
 
 ```
 git clone https://github.com/f-secure-foundry/GoKey
-cd GoKey && make raw_signed
+cd GoKey && make imx_signed
 ```
 
 Installing GoKey firmware
@@ -95,7 +93,7 @@ Installing GoKey firmware
 The eMMC can be flashed as follows:
 
 ```
-sudo dd if=gokey_imx6_signed.raw of=/dev/mmcblk1 bs=1M conv=fsync
+sudo dd if=gokey_signed.imx.of=/dev/mmcblk1 bs=512 seek=2 conv=fsync
 ```
 
 You can now shut down your USB armory Mk II.
