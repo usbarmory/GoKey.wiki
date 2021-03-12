@@ -70,13 +70,6 @@ export SEX=<cardholder sex>
 
 8. Set Secure Non-Volatile Storage with forced SSH authentication: `export SNVS=ssh`
 
-9. Download and set the [USB armory repository](https://github.com/f-secure-foundry/usbarmory) environment variable for Secure Boot dependencies:
-
-```
-git clone https://github.com/f-secure-foundry/usbarmory
-export USBARMORY_GIT=`pwd`/usbarmory
-```
-
 Compile GoKey firmware
 ----------------------
 
