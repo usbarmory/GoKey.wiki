@@ -1,4 +1,4 @@
-The following instructions summarizes the steps required to use GoKey on a [USB armory Mk II](https://github.com/f-secure-foundry/usbarmory/wiki).
+The following instructions summarizes the steps required to use GoKey on a [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki).
 
 Pre-requisites
 ==============
@@ -6,13 +6,13 @@ Pre-requisites
 USB armory Mk II
 -----------------
 
-GoKey is meant to run on a [USB armory Mk II](https://github.com/f-secure-foundry/usbarmory/wiki) device running its [Debian base image](https://github.com/f-secure-foundry/usbarmory-debian-base_image/releases).
+GoKey is meant to run on a [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki) device running its [Debian base image](https://github.com/f-secure-foundry/usbarmory-debian-base_image/releases).
 
 While not mandatory, these instructions cover installation of GoKey with Secure Boot enabled to leverage on all its available security features.
 
-To enable Secure Boot follow [these instructions first](https://github.com/f-secure-foundry/usbarmory/wiki/Secure-boot-(Mk-II)).
+To enable Secure Boot follow [these instructions first](https://github.com/usbarmory/usbarmory/wiki/Secure-boot-(Mk-II)).
 
-It is recommended to keep the Debian installation on a microSD card and GoKey on the built-in eMMC, this way you can use the microSD to update/re-install GoKey and remove it to just run GoKey from internal storage ([changing boot mode](https://github.com/f-secure-foundry/usbarmory/wiki/Boot-Modes-(Mk-II))).
+It is recommended to keep the Debian installation on a microSD card and GoKey on the built-in eMMC, this way you can use the microSD to update/re-install GoKey and remove it to just run GoKey from internal storage ([changing boot mode](https://github.com/usbarmory/usbarmory/wiki/Boot-Modes-(Mk-II))).
 
 OpenPGP keys
 ------------
@@ -47,7 +47,7 @@ All the following instructions are meant to be executed on the same USB armory M
 Dependencies and configuration
 ------------------------------
 
-1. [Download and install the TamaGo compiler](https://github.com/f-secure-foundry/tamago-go/releases/latest)
+1. [Download and install the TamaGo compiler](https://github.com/usbarmory/tamago-go/releases/latest)
 
 2. Configure TamaGo environment variable: `export TAMAGO=/usr/local/tamago-go/bin/go`
 
@@ -66,7 +66,7 @@ export SEX=<cardholder sex>
 
 6. Set the path of OpenSSH server key, to enable server authentication: `export SSH_PRIVATE_KEY=<private key path>`
 
-7. Set the [Secure Boot keys](https://github.com/f-secure-foundry/usbarmory/wiki/Secure-boot-(Mk-II)) path: `export HAB_KEYS=<secure boot keys path>`
+7. Set the [Secure Boot keys](https://github.com/usbarmory/usbarmory/wiki/Secure-boot-(Mk-II)) path: `export HAB_KEYS=<secure boot keys path>`
 
 8. Set Secure Non-Volatile Storage with forced SSH authentication: `export SNVS=ssh`
 
@@ -74,7 +74,7 @@ Compile GoKey firmware
 ----------------------
 
 ```
-git clone https://github.com/f-secure-foundry/GoKey
+git clone https://github.com/usbarmory/GoKey
 cd GoKey && make imx_signed
 ```
 
@@ -94,7 +94,7 @@ You can now shut down your USB armory Mk II.
 Starting
 ========
 
-1. Ensure that the [boot mode selector](https://github.com/f-secure-foundry/usbarmory/wiki/Boot-Modes-(Mk-II)) is set to eMMC.
+1. Ensure that the [boot mode selector](https://github.com/usbarmory/usbarmory/wiki/Boot-Modes-(Mk-II)) is set to eMMC.
 
 2. Plug the USB armory Mk II.
 
@@ -111,7 +111,7 @@ Starting
   unlock (all|sig|dec)		# key unlock, prompts decryption passphrase
 ```
 
-In case of issues establishing a network connection [this page provides some help](https://github.com/f-secure-foundry/usbarmory/wiki/Host-communication).
+In case of issues establishing a network connection [this page provides some help](https://github.com/usbarmory/usbarmory/wiki/Host-communication).
 
 4. Initialize the card:
 
@@ -176,4 +176,4 @@ ssb#  nistp521/0807060504030201  created: 2020-03-06  expires: never
 
 The `>` after key type tags indicate that the key is stored on a smartcard, therefore such keys can now be used with `gnupg` through GoKey.
 
-![GoKey demo](https://github.com/f-secure-foundry/GoKey/wiki/media/gokey-usage.gif)
+![GoKey demo](https://github.com/usbarmory/GoKey/wiki/media/gokey-usage.gif)

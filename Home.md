@@ -1,1 +1,1 @@
-* [GoKey - USB armory Mk II tutorial](https://github.com/f-secure-foundry/GoKey/wiki/GoKey---USB-armory-Mk-II-tutorial)
+* [GoKey - USB armory Mk II tutorial](https://github.com/usbarmory/GoKey/wiki/GoKey---USB-armory-Mk-II-tutorial)
