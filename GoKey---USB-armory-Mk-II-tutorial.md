@@ -35,9 +35,9 @@ gpg --armor --export-options export-minimal,export-clean --export-secret-key ID
 OpenSSH keys
 ------------
 
-To leverage on GoKey SSH management interface a public key is required for authentication (passed via `SSH_PUBLIC_KEY` at compile time.
-
-The interface can authenticate clients, for that a private key must be generated (passed via `SSH_PRIVATE_KEY` at compile time) via `ssh-keygen`.
+The optional GoKey SSH management interface can be enabled with client
+authentication, to this end the client public key can be passed via
+`SSH_PUBLIC_KEY` at compile time.
 
 Compiling and installing GoKey
 ===============================
@@ -64,11 +64,9 @@ export SEX=<cardholder sex>
 
 5. Set the path of OpenSSH public key, to enable client authentication: `export SSH_PUBLIC_KEY=<public key path>`
 
-6. Set the path of OpenSSH server key, to enable server authentication: `export SSH_PRIVATE_KEY=<private key path>`
+6. Set the [Secure Boot keys](https://github.com/usbarmory/usbarmory/wiki/Secure-boot-(Mk-II)) path: `export HAB_KEYS=<secure boot keys path>`
 
-7. Set the [Secure Boot keys](https://github.com/usbarmory/usbarmory/wiki/Secure-boot-(Mk-II)) path: `export HAB_KEYS=<secure boot keys path>`
-
-8. Set Secure Non-Volatile Storage with forced SSH authentication: `export SNVS=ssh`
+7. Set Secure Non-Volatile Storage with forced SSH authentication: `export SNVS=ssh`
 
 Compile GoKey firmware
 ----------------------
