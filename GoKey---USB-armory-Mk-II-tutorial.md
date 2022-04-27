@@ -99,14 +99,19 @@ Starting
 3. SSH to 10.0.0.10, you should see this prompt:
 
 ```
-  exit, quit			# close session
-  help				# this help
-  init				# initialize card
-  rand				# gather 32 bytes from TRNG via crypto/rand
-  reboot			# restart
-  status			# display card status
-  lock   (all|sig|dec)		# key lock
-  unlock (all|sig|dec)		# key unlock, prompts decryption passphrase
+  help                          # this help
+  exit, quit                    # close session
+  rand                          # gather 32 bytes from TRNG via crypto/rand
+  reboot                        # restart
+  status                        # display smartcard/token status
+
+  init                          # initialize OpenPGP smartcard
+  lock   (all|sig|dec)          # OpenPGP key(s) lock
+  unlock (all|sig|dec)          # OpenPGP key(s) unlock, prompts passphrase
+
+  u2f                           # initialize U2F token w/  user presence test
+  u2f !test                     # initialize U2F token w/o user presence test
+  p                             # confirm user presence
 ```
 
 In case of issues establishing a network connection [this page provides some help](https://github.com/usbarmory/usbarmory/wiki/Host-communication).
@@ -115,13 +120,16 @@ In case of issues establishing a network connection [this page provides some hel
 
 ```
 > init
-imx6_dcp: waiting for key derivation
 OpenPGP card initialized
+---------------------------------------------------- OpenPGP smartcard ----
+Initialized ............: true
 Secure storage .........: true
-Secret key .............: 00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF 00 11 22 33
-Signature subkey .......: AA BB CC DD EE FF 00 11 22 33 44 55 66 77 88 99 AA BB CC DD
+Serial number ..........: ABCDEF01
+Digital signature count.: 0
+Secret key .............: 0011 2233 4455 6677 8899 AABB CCDD EEFF 0011 2233
+Signature subkey .......: AABB CCDD EEFF 0011 2233 4455 6677 8899 AABB CCDD
                encrypted: true
-Decryption subkey ......: 99 88 77 66 55 44 33 22 11 00 FF EE DD CC BB AA 99 88 77 66
+Decryption subkey ......: 9988 7766 5544 3322 1100 FFEE DDCC BBAA 9988 7766
                encrypted: true
 Authentication subkey ..: missing
 ```
