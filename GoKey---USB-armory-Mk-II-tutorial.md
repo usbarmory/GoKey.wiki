@@ -109,6 +109,9 @@ Starting
   lock   (all|sig|dec)          # OpenPGP key(s) lock
   unlock (all|sig|dec)          # OpenPGP key(s) unlock, prompts passphrase
 
+  rpc                           # PKCS#11 RPC socket
+                                # use with 'ssh -L p11kit.sock:127.0.0.1:22'
+
   u2f                           # initialize U2F token w/  user presence test
   u2f !test                     # initialize U2F token w/o user presence test
   p                             # confirm user presence
@@ -150,12 +153,12 @@ If `gnupg` will later prompt a PIN for a key unlocked through SSH, just pass any
 
 ```
  gpg --card-status
-Reader ...........: USB armory Mk II [Smart Card Control] (0.1) 00 00
+Reader ...........: USB armory Mk II [Smart Card Control] (ABCDEF01) 00 00
 Application ID ...: D276000124010304F5ECD209331C0000
 Application type .: OpenPGP
 Version ..........: 3.4
 Manufacturer .....: F-Secure
-Serial number ....: AABBCCDD
+Serial number ....: ABCDEF01
 Name of cardholder: [not set]
 Language prefs ...: [not set]
 Salutation .......: 
