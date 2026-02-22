@@ -47,11 +47,7 @@ All the following instructions are meant to be executed on the same USB armory M
 Dependencies and configuration
 ------------------------------
 
-1. [Download and install the TamaGo compiler](https://github.com/usbarmory/tamago-go/releases/latest)
-
-2. Configure TamaGo environment variable: `export TAMAGO=/usr/local/tamago-go/bin/go`
-
-3. If desired, set any of the following optional OpenPGP cardholder information:
+1. If desired, set any of the following optional OpenPGP cardholder information:
 
 ```
 export URL=<public key URL>
@@ -60,13 +56,13 @@ export LANGUAGE=<cardholder language>
 export SEX=<cardholder sex>
 ```
 
-4. Set your exported armored OpenPGP key path: `export PGP_SECRET_KEY=<secret key path>`
+2. Set your exported armored OpenPGP key path: `export PGP_SECRET_KEY=<secret key path>`
 
-5. Set the path of OpenSSH public key, to enable client authentication: `export SSH_PUBLIC_KEY=<public key path>`
+3. Set the path of OpenSSH public key, to enable client authentication: `export SSH_PUBLIC_KEY=<public key path>`
 
-6. Set the [Secure Boot keys](https://github.com/usbarmory/usbarmory/wiki/Secure-boot-(Mk-II)) path: `export HAB_KEYS=<secure boot keys path>`
+4. Set the [Secure Boot keys](https://github.com/usbarmory/usbarmory/wiki/Secure-boot-(Mk-II)) path: `export HAB_KEYS=<secure boot keys path>`
 
-7. Set Secure Non-Volatile Storage with forced SSH authentication: `export SNVS=ssh`
+5. Set Secure Non-Volatile Storage with forced SSH authentication: `export SNVS=ssh`
 
 Compile GoKey firmware
 ----------------------
@@ -111,6 +107,8 @@ Starting
 
   rpc                           # PKCS#11 RPC socket
                                 # use with 'ssh -L p11kit.sock:127.0.0.1:22'
+
+  age-plugin (gen|identity-v1)  # handle age plugin state machine
 
   u2f                           # initialize U2F token w/  user presence test
   u2f !test                     # initialize U2F token w/o user presence test
