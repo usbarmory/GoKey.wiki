@@ -6,7 +6,7 @@ Pre-requisites
 USB armory Mk II
 -----------------
 
-GoKey is meant to run on a [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki) device running its [Debian base image](https://github.com/usbarmory/usbarmory-debian-base_image/releases).
+GoKey is meant to run on a [USB armory Mk II](https://github.com/usbarmory/usbarmory/wiki), it can be installed from the device itself running its [Debian base image](https://github.com/usbarmory/usbarmory-debian-base_image/releases).
 
 While not mandatory, these instructions cover installation of GoKey with Secure Boot enabled to leverage on all its available security features.
 
